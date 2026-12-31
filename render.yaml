@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: alumnx-agent
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt && cd frontend && npm install && npm run build && cd ..
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --app-dir backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_FDE_TALENT_HUNT_KEY
+        sync: false          # set in the Render dashboard
+      - key: ALUMNX_MCP_URL
+        sync: false          # set in the Render dashboard
+      - key: PYTHON_VERSION
+        value: 3.12.4
+    # Persistent disk requires a paid Render plan (starter+). On the free plan,
+    # the KB auto-re-ingests from backend/data/kb_chunks.json on startup.
+    # disk:
+    #   name: agent-data
+    #   mountPath: /opt/render/project/src/backend/data
+    #   sizeGB: 1
