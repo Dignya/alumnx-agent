@@ -21,7 +21,7 @@ One chat interface, three jobs:
 
 ## Live demo
 
-- App: `<deployed URL>` (test login: any name — e.g. "Demo User")
+- App: https://alumnx-agent-vw1m.onrender.com (test login: any name — e.g. "Demo User")
 - The dashboard tab is on the left sidebar.
 
 ## Architecture
